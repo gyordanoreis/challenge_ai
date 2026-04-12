@@ -1,25 +1,3 @@
----
-name: Rails API Task Spec
-overview: A product specification for a greenfield Rails 8 API-only application on PostgreSQL with `User` (bcrypt), `Task` CRUD (enum, validations, user-supplied `due_date` with “after creation” rule, computed `late_days`), Jbuilder JSON responses, and RSpec coverage—plus concrete file-level deliverables and implementation ordering.
-todos:
-  - id: bootstrap-api
-    content: Run `rails new` with `--api --database=postgresql`, add `jbuilder` + `rspec-rails`, run `rspec:install`; configure Postgres (`config/database.yml`, env) and `bin/rails db:create` (optional `.env.sample` for `DATABASE_URL` / credentials—no task due-date offset).
-    status: in_progress
-  - id: user-auth
-    content: Add `create_users` migration (email unique, password_digest), User model (`has_secure_password`, validations), session/registration controllers + Authentication concern (JSON, no `render json:` for bodies).
-    status: pending
-  - id: task-domain
-    content: Add `create_tasks` migration (title, description, status integer default 0, due_date, user references), Task model (enum, presence validations, custom validation—`due_date` strictly after creation reference; `late_days` instance method; no default due_date callback).
-    status: pending
-  - id: tasks-api-jbuilder
-    content: Implement `TasksController` scoped to `current_user`, Jbuilder partial + index/show (+ shared errors), routes, no stray `render json:` for entity payloads.
-    status: pending
-  - id: rspec
-    content: Write `spec/models/user_spec`, `spec/models/task_spec` (validations + due_date-after-creation rule + `late_days`), `spec/requests/tasks_spec` for CRUD + auth cases; use `travel_to` where time matters.
-    status: pending
-isProject: false
----
-
 # Rails 8 API: User authentication and Task resource — specification
 
 ## Scope and assumptions
